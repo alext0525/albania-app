@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Albania · June 2026</title>
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#0f1410"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Albania 2026"/>
+<link rel="apple-touch-icon" href="/icon.svg"/>
+<style>
+:root{
+  --ink:#0f1410;--paper:#f5f2eb;--paper2:#ede9e0;
+  --sage:#3a6b4a;--sage-light:#d4e8d8;--sage-mid:#7ab890;
+  --sea:#1a5b7a;--sea-light:#d0e8f2;
+  --gold:#b07d2e;--gold-light:#f5e8c8;
+  --coral:#a03a25;--coral-light:#f2ddd8;
+  --radius:8px;--radius-lg:14px;
+  --shadow:0 2px 16px rgba(15,20,16,.09);
+  --border:rgba(15,20,16,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:14px}
+.hero{background:var(--ink);color:#fff;padding:3rem 2rem 2.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 8px);pointer-events:none}
+.hero-inner{position:relative;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.55;margin-bottom:.75rem}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:3rem;font-weight:900;line-height:1.1;margin-bottom:.5rem}
+.hero h1 em{color:var(--sage-mid);font-style:normal}
+.hero .sub{font-size:.95rem;opacity:.7;margin-bottom:1.5rem;max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:4px 13px;font-size:12px;color:rgba(255,255,255,.85)}
+.nav-wrap{position:sticky;top:0;z-index:500;background:var(--ink);border-bottom:2px solid rgba(255,255,255,.08)}
+.nav{display:flex;gap:0;padding:0 1rem;overflow-x:auto;scrollbar-width:none;max-width:900px;margin:0 auto}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;padding:13px 16px;border:none;background:transparent;color:rgba(255,255,255,.5);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;flex-shrink:0;letter-spacing:.3px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;border-bottom:2px solid transparent;margin-bottom:-2px}
+.nav button:hover{color:rgba(255,255,255,.85)}
+.nav button.active{color:#fff;border-bottom-color:var(--sage-mid)}
+.sync-pill{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;background:rgba(255,255,255,.06);border-radius:20px;font-size:10px;color:rgba(255,255,255,.4);flex-shrink:0;margin:auto 0 auto 4px;white-space:nowrap}
+.sync-dot{width:5px;height:5px;border-radius:50%;background:#555;flex-shrink:0}
+.sync-dot.connected{background:#3a6b4a}
+.sync-dot.syncing{background:#b07d2e;animation:blink 1s infinite}
+.sync-dot.error{background:#a03a25}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.container{max-width:900px;margin:0 auto;padding:1.75rem 1rem}
+.section{display:none!important}.section.active{display:block!important;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1.6rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.card h3{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;margin-bottom:.9rem}
+.card-sage{border-left:4px solid var(--sage)}
+.card-sea{border-left:4px solid var(--sea)}
+.card-gold{border-left:4px solid var(--gold)}
+.card-coral{border-left:4px solid var(--coral)}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-bottom:1.25rem}
+.metric{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.metric-label{font-size:10.5px;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.metric-value{font-family:Georgia,'Times New Roman',serif;font-size:1.75rem;font-weight:700;color:var(--sage);line-height:1}
+.metric-sub{font-size:11px;color:#aaa;margin-top:3px}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500;margin:2px 2px 2px 0}
+.tg{background:var(--sage-light);color:var(--sage)}
+.tb{background:var(--sea-light);color:var(--sea)}
+.ta{background:var(--gold-light);color:var(--gold)}
+.tc{background:var(--coral-light);color:var(--coral)}
+.tw{background:#fff;border:1px solid var(--border);color:#555}
+.day-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:.85rem;box-shadow:var(--shadow);transition:box-shadow .15s}
+.day-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.day-header{padding:.9rem 1.25rem;display:flex;align-items:center;gap:1rem;cursor:pointer;user-select:none;transition:background .15s}
+.day-header:hover{background:var(--paper)}
+.day-num{color:#fff;border-radius:8px;padding:.45rem .75rem;font-size:12px;font-weight:700;text-align:center;min-width:54px;line-height:1.3}
+.day-num.all{background:var(--sage)}
+.day-num.two{background:var(--sea)}
+.day-num.fly{background:#8B5E3C}
+.day-title{font-size:13.5px;font-weight:600;flex:1}
+.day-meta{font-size:11.5px;color:#888;margin-top:1px}
+.day-chevron{font-size:14px;color:#bbb;transition:transform .2s;flex-shrink:0}
+.day-chevron.open{transform:rotate(180deg)}
+.day-body{padding:0 1.25rem 1.1rem;border-top:1px solid var(--border);display:none!important}
+.day-body.open{display:block!important}
+.timeline{margin-top:.85rem}
+.t-row{display:flex;gap:12px;margin-bottom:.65rem;align-items:flex-start}
+.t-time{min-width:52px;font-size:11px;font-weight:600;color:var(--sage);padding-top:2px;font-variant-numeric:tabular-nums}
+.t-dot{width:7px;height:7px;border-radius:50%;background:var(--sage-mid);margin-top:5px;flex-shrink:0}
+.t-content h5{font-size:13px;font-weight:600;margin-bottom:2px}
+.t-content p{font-size:12px;color:#666;line-height:1.55}
+.t-content a{color:var(--sea);font-size:11.5px}
+.hl-block{border-radius:var(--radius);padding:.9rem 1.1rem;margin:.6rem 0;font-size:13px;line-height:1.65}
+.hl-sage{background:var(--sage-light);border:1px solid #b4d4bc;color:#2a4f36}
+.hl-sea{background:var(--sea-light);border:1px solid #a8cfdf;color:#134455}
+.hl-gold{background:var(--gold-light);border:1px solid #d4af70;color:#7a5518}
+.hl-coral{background:var(--coral-light);border:1px solid #d4a090;color:#6e2416}
+.beach-block{background:linear-gradient(135deg,var(--sea-light),var(--sage-light));border:1px solid #a8d4cc;border-radius:var(--radius);padding:.9rem 1.1rem;margin:.6rem 0}
+.beach-block h5{color:var(--sea);font-size:13px;font-weight:600;margin-bottom:4px}
+.beach-block p{font-size:12px;color:#444;line-height:1.55}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:1.25rem}
+.act-item{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;cursor:pointer;transition:all .15s;box-shadow:var(--shadow);position:relative}
+.act-item:hover{border-color:#999;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.act-item.selected{border-color:var(--sage);background:var(--sage-light)}
+.act-check{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s}
+.act-item.selected .act-check{background:var(--sage);border-color:var(--sage);color:#fff}
+.act-emoji{font-size:22px;margin-bottom:6px}
+.act-item h4{font-size:13px;font-weight:600;margin-bottom:3px;padding-right:28px}
+.act-item p{font-size:12px;color:#666;line-height:1.45;margin-bottom:7px}
+.act-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.act-price{font-size:13px;font-weight:700;color:var(--gold)}
+.act-price.free{color:var(--sage)}
+.act-day{font-size:11px;color:#999}
+.act-link{font-size:11px;color:var(--sea);text-decoration:none;margin-top:5px;display:inline-block}
+.act-link:hover{text-decoration:underline}
+.sec-hdr{font-size:11.5px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.8px;margin:1.5rem 0 .65rem;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.total-bar-wrap{position:fixed;bottom:0;left:0;right:0;z-index:400}
+.total-bar{background:var(--ink);color:#fff;padding:.9rem 1.5rem;box-shadow:0 -4px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:100%}
+.total-bar .lbl{font-size:13px;font-weight:500}
+.total-bar .note{font-size:11px;opacity:.65;margin-top:2px}
+.total-bar .amount{font-family:Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;color:var(--sage-mid)}
+.total-bar button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:7px;padding:5px 13px;font-size:12px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.total-bar button:hover{background:rgba(255,255,255,.2)}
+.beach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-bottom:1.1rem}
+.bcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.bcard-img{height:90px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;text-transform:uppercase}
+.bcard-body{padding:.8rem 1rem}
+.bcard-body h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.bcard-body p{font-size:12px;color:#666;line-height:1.4}
+.budget-table{width:100%;border-collapse:collapse;font-size:13px}
+.budget-table td{padding:8px 6px;border-bottom:1px solid #f0ece4}
+.budget-table td:last-child{text-align:right;font-weight:500}
+.budget-table tr:last-child td{border-bottom:none}
+.budget-total td{font-weight:700;font-size:14px;background:var(--sage-light);color:var(--sage)}
+.budget-input{width:100px;border:1px solid var(--border);border-radius:5px;padding:5px 8px;font-size:13px;font-family:inherit;text-align:right;color:var(--ink);background:#fafaf8;outline:none;transition:border-color .15s}
+.budget-input:focus{border-color:var(--sage)}
+.checklist-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;margin-bottom:.65rem;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.checklist-item:hover{border-color:#aaa;box-shadow:0 3px 16px rgba(0,0,0,.1)}
+.check-box{width:22px;height:22px;border-radius:5px;border:2px solid #ccc;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:all .15s;color:transparent}
+.check-box.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.check-content{flex:1}
+.check-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.check-title.done-text{text-decoration:line-through;color:#aaa}
+.checklist-item.done-item{opacity:.7}
+.check-detail{font-size:12px;color:#666;line-height:1.55}
+.check-price{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:2px 8px;margin-top:4px}
+.cp-activity{background:var(--gold-light);color:#7a5518}
+.cp-free{background:var(--sage-light);color:var(--sage)}
+.cp-accom{background:var(--sea-light);color:var(--sea)}
+.cp-admin{background:#f0f0ea;color:#666}
+.check-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#bbb;margin-bottom:.4rem;margin-top:1rem}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.route-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:.5rem 0}
+.rf-stop span{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.rf-arrow{color:#ccc;font-size:12px}
+a{color:var(--sea);text-decoration:none}
+a:hover{text-decoration:underline}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:1rem}
+.note-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.note-header{background:var(--ink);padding:.75rem 1rem;display:flex;align-items:center;gap:8px}
+.note-person{font-size:13px;font-weight:600;color:#fff;outline:none;cursor:text;min-width:40px;border-bottom:1px dashed transparent;transition:border-color .15s}
+.note-person[contenteditable="true"]:focus{border-bottom-color:rgba(255,255,255,.4)}
+.note-hint{font-size:10px;color:rgba(255,255,255,.3);margin-left:auto}
+.note-saved{font-size:10px;color:rgba(255,255,255,.35);min-width:32px;text-align:right}
+.note-area{flex:1;min-height:300px;border:none;outline:none;padding:1rem;font-size:13.5px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.75;color:var(--ink);background:#fff;resize:vertical;width:100%}
+.note-area::placeholder{color:#ccc;font-style:italic}
+@media(max-width:600px){.hero h1{font-size:2rem}.hero{padding:2rem 1rem 1.75rem}.container{padding:1.25rem .75rem}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">🇦🇱 Grad trip · June 2026</div>
+    <h1>Albania — <em>South &amp; Beyond</em></h1>
+    <p class="sub">10 days · 3 students (1 departs 11 Jun 06:00) · Sarande → Himare → Berat → Tirana → Bovilla → Ohrid · Boats, paragliding, ATVs, rafting, zipline, wild beaches, birthday</p>
+    <div class="pills">
+      <span class="pill">✈ EIN → TIA · 6 Jun ~10:00 local</span>
+      <span class="pill">✈ TIA → EIN · 11 Jun 06:00 (3rd person)</span>
+      <span class="pill">✈ TIA → EIN · 15 Jun 06:00 (you 2)</span>
+      <span class="pill">🚗 Fiat Sedici 4×4 or 500L · ~€32/day</span>
+      <span class="pill">💰 ~€900pp target</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="active" onclick="show('overview',this)">Overview</button>
+    <button onclick="show('itinerary',this)">Itinerary</button>
+    <button onclick="show('activities',this)">Activities &amp; prices</button>
+    <button onclick="show('beaches',this)">Beaches</button>
+    <button onclick="show('budget',this)">Budget</button>
+    <button onclick="show('booking',this)">Booking checklist</button>
+    <button onclick="show('notes',this)">Notes</button>
+    <div class="sync-pill" id="syncPill"><div class="sync-dot" id="syncDot"></div><span id="syncLabel">local</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════ OVERVIEW ══════════════════════ -->
+<div id="s-overview" class="section active">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Days on ground</div><div class="metric-value">9</div><div class="metric-sub">6–15 June</div></div>
+    <div class="metric"><div class="metric-label">Budget target</div><div class="metric-value">€900</div><div class="metric-sub">per person</div></div>
+    <div class="metric"><div class="metric-label">Boat day</div><div class="metric-value">€53pp</div><div class="metric-sub">self-drive, full day</div></div>
+    <div class="metric"><div class="metric-label">Paragliding</div><div class="metric-value">€99–120</div><div class="metric-sub">GoPro included</div></div>
+    <div class="metric"><div class="metric-label">Osumi rafting</div><div class="metric-value">€45pp</div><div class="metric-sub">best June levels</div></div>
+    <div class="metric"><div class="metric-label">Zipline</div><div class="metric-value">€15pp</div><div class="metric-sub">1,250m · Balkans' longest</div></div>
+  </div>
+
+  <div class="card card-sage">
+    <h3>Optimised route</h3>
+    <div class="route-flow">
+      <div class="rf-stop"><span class="tg">TIA (arrive)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tg">Sarande (base 2 nights)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tg">Himare (boat day + wild beaches)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tg">Berat (2 nights: hike + rafting)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tg">Tirana (drop 3rd + explore)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tb">Bovilla (ATV + hike + lunch)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tb">Ohrid, N. Macedonia (paragliding + SUP)</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span class="tb">Day 9 TBD</span></div><div class="rf-arrow">→</div>
+      <div class="rf-stop"><span style="padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--gold-light);color:var(--gold)">Fly home 15 Jun</span></div>
+    </div>
+    <p style="font-size:12px;color:#888;margin-top:.75rem">South-first loop, no backtracking. All 3 together days 1–6 evening. Two of you continue 11–15 Jun.</p>
+  </div>
+
+  <div class="card">
+    <h3>Flights &amp; car</h3>
+    <table style="width:100%;font-size:13px;border-collapse:collapse">
+      <tr style="border-bottom:1px solid #f0ece4"><td style="padding:7px 4px;color:#888;width:185px">Outbound (all 3)</td><td style="padding:7px 4px;font-weight:500">EIN → TIA · Sat 6 Jun · lands ~10:00 local</td></tr>
+      <tr style="border-bottom:1px solid #f0ece4"><td style="padding:7px 4px;color:#888">3rd person return</td><td style="padding:7px 4px;font-weight:500">TIA · <b>Wed 11 Jun 06:00</b> — depart Tirana apt ~04:00, drop at airport ~04:45</td></tr>
+      <tr style="border-bottom:1px solid #f0ece4"><td style="padding:7px 4px;color:#888">You 2 return</td><td style="padding:7px 4px;font-weight:500">TIA → EIN · <b>Sun 15 Jun</b> · return car at airport ~04:00, fly 06:00</td></tr>
+      <tr style="border-bottom:1px solid #f0ece4"><td style="padding:7px 4px;color:#888">Car rental</td><td style="padding:7px 4px;font-weight:500">Rentfromlocals · Fiat Sedici 4×4 or 500L · ~€32/day full insurance</td></tr>
+      <tr><td style="padding:7px 4px;color:#888">Car return</td><td style="padding:7px 4px;font-weight:500">Returned at TIA airport ~04:00 on 15 Jun before flight</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-gold">
+    <h3>Key decisions &amp; notes</h3>
+    <div style="font-size:13px;color:#555;line-height:1.9">
+      <b style="color:var(--ink)">Porto Palermo submarine bunkers:</b> You cannot enter the tunnels — they remain in a military restricted zone. The massive blast doors and tunnel entrance are clearly visible from the road/viewpoint (~25–30 min walk from parking). The Ali Pasha Ottoman fortress on the peninsula IS open (300 Lek entry, 09:00–19:00) — excellent snorkeling beach right there too.<br>
+      <b style="color:var(--ink)">Berat activities (2 nights, Days 4–5):</b> Mt Tomorr hike + Osumi Canyon rafting + Berat 4×4 tour is too much for 1.5 days. Recommended split: Day 4 afternoon = Berat old town walk + 4×4 tour OR rest. Day 5 = split between Tomorr hike (morning start) and rafting (afternoon). Skip the 4×4 tour if doing both hike and rafting — you'll be exhausted.<br>
+      <b style="color:var(--ink)">Paragliding location:</b> Day 8 in <b>Ohrid, North Macedonia</b> — tandem flight from 1,700m Galichica over the UNESCO lake. Free 1-hr SUP at Cuba Libre Beach Bar included. GoPro video. €69–79pp. More spectacular than any Albania option.<br>
+      <b style="color:var(--ink)">Bovilla restaurant:</b> There IS a restaurant at the lake (Bovilla Restaurant) where you can eat — reserve in advance as the best view tables fill up. Lunch and dinner both confirmed available on-site.<br>
+      <b style="color:var(--ink)">Zipline:</b> Zipline Albania at Petrelë — 1,250m long, Balkans' longest, 15 km south of Tirana. ~€15–18pp. Open 10:00–19:00. Combine with Day 6 Tirana activities.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>GoPro shot list</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:12.5px;color:#666;line-height:1.8">
+      <div><b style="color:var(--ink)">Boat day:</b> Mount on bow · Pirate Cave float-in · Gjipe canyon mouth</div>
+      <div><b style="color:var(--ink)">Paragliding:</b> Operator GoPro incl. — bring yours for the run-up and landing</div>
+      <div><b style="color:var(--ink)">Snorkeling:</b> Built-in waterproof to 40 m — shoot upward toward light from rocky bottoms</div>
+      <div><b style="color:var(--ink)">Tomorr hike:</b> Time-lapse on ascent, handheld summit shot at 2,416 m</div>
+      <div><b style="color:var(--ink)">ATV Bovilla:</b> Chest mount — turquoise reservoir trail shots</div>
+      <div><b style="color:var(--ink)">Zipline:</b> Chest mount — 1,250m over Erzen river valley at up to 100km/h</div>
+      <div><b style="color:var(--ink)">Rafting Osumi:</b> Selfie stick — 30m canyon walls closing in</div>
+      <div><b style="color:var(--ink)">Submarine bunker:</b> Document the blast doors and view from the coastal road</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ITINERARY ══════════════════════ -->
+<div id="s-itinerary" class="section">
+  <p style="font-size:13px;color:#888;margin-bottom:1.1rem">Click any day to expand. Route is south-first, no backtracking. 3 together days 1–6 · you 2 from day 7.</p>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 1<br>6 Jun</div>
+      <div style="flex:1"><div class="day-title">Fly in · Collect car · Drive south to Sarande</div><div class="day-meta">All 3 · ~4.5 hr drive · Stay: Sarande</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-sea">No changes from the plan — straight south on Day 1 to set up base. Long drive but totally doable after landing at 10:00.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">~10:00</div><div class="t-dot"></div><div class="t-content"><h5>Land at TIA</h5><p>Clear customs. Pick up car from Rentfromlocals desk at arrivals. Allow ~1.5 hrs. Buy Vodafone Albania SIM at the airport. Fill tank — petrol cheaper here than the Riviera.</p></div></div>
+        <div class="t-row"><div class="t-time">~11:30</div><div class="t-dot"></div><div class="t-content"><h5>Drive south — TIA → Sarande</h5><p>~4.5 hrs via SH4 / E852. Beautiful mountain road. Stop once at a roadside qebap stand (~€4pp). Download Albania offline maps (Google or Maps.me) before leaving.</p></div></div>
+        <div class="t-row"><div class="t-time">~17:00</div><div class="t-dot"></div><div class="t-content"><h5>Arrive Sarande · Check in</h5><p>Drop bags, quick refresh. Walk the promenade. Sarande is lively and a good first-night vibe.</p></div></div>
+        <div class="t-row"><div class="t-time">19:30</div><div class="t-dot"></div><div class="t-content"><h5>Dinner on the waterfront</h5><p>Grilled fish, tavë kosi, local wine. ~€10–13pp. <b>Restaurant Limani</b> or <b>Vila Pupa</b> for solid local food.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3</span><span class="tag ta">Apartment ~€45–60/night</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 2<br>7 Jun</div>
+      <div style="flex:1"><div class="day-title">Blue Eye · Ksamil beach day · Sarande snorkel · Lekursi Castle</div><div class="day-meta">All 3 · Local day, no big drives · Stay: Sarande</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">08:30</div><div class="t-dot"></div><div class="t-content"><h5>Blue Eye spring (Syri i Kaltër)</h5><p>~25 min from Sarande. Electric-blue freshwater spring erupting from the earth — one of the most surreal natural sights in Europe. Entry €2pp. Arrive early before crowds. GoPro the underwater pool. ~1.5 hrs.</p></div></div>
+        <div class="t-row"><div class="t-time">10:30</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Ksamil (30 min)</h5><p>Albania's best sandy beach. Shallow, Caribbean-blue, three offshore islands you can swim to. Get there before noon for a good sunbed (€15).</p></div></div>
+      </div>
+      <div class="beach-block">
+        <h5>🏖 Ksamil · 11:00–15:00 — 4 hrs sandy beach chill</h5>
+        <p>Albania's most photogenic beach. Warm shallow water (22°C+), offshore islands to swim to. Grab lunch at a beach tavern (~€10pp). Bring snorkel — water is crystal clear.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">15:30</div><div class="t-dot"></div><div class="t-content"><h5>Return Sarande · Snorkel at the bay</h5><p>Rocky sections north of the waterfront have decent visibility. Gear hire from beach vendors (~€5). Best done now before the sun drops.</p></div></div>
+        <div class="t-row"><div class="t-time">17:30</div><div class="t-dot"></div><div class="t-content"><h5>Lekursi Castle</h5><p>5 min drive from Sarande. Hilltop Ottoman castle — best panoramic view over the bay, Corfu, and the coast. Free to walk up. 45 min.</p></div></div>
+        <div class="t-row"><div class="t-time">19:30</div><div class="t-dot"></div><div class="t-content"><h5>Evening in Sarande</h5><p>Walk the promenade, drinks at a bar overlooking the harbour. Budget €5–8 drinks.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3</span><span class="tag tg">Blue Eye €2pp</span><span class="tag ta">Ksamil sunbed ~€15</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 3<br>8 Jun</div>
+      <div style="flex:1"><div class="day-title">Boat day from Himare · Wild beaches · Porto Palermo castle + submarine bunkers · Snorkeling</div><div class="day-meta">All 3 · Full water day · Stay: Himare</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-gold">Drive from Sarande to Himare first (~1.5 hrs north on the coast road), check in and drop bags, then take the boat. This makes Himare your base and the boat trip your full Day 3 activity. Book the boat the night before.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">09:00</div><div class="t-dot"></div><div class="t-content"><h5>Check out Sarande · Drive to Himare</h5><p>~1.5 hrs north on SH8. Stop at Porto Palermo on the way. Check into Himare apartment, drop bags.</p></div></div>
+        <div class="t-row"><div class="t-time">~09:45</div><div class="t-dot"></div><div class="t-content"><h5>Stop: Porto Palermo fortress + submarine bunker viewpoint</h5><p><b>Fortress (Ali Pasha Castle):</b> 300 Lek entry, open 09:00–19:00. Triangular Ottoman fortress on a sea peninsula — 1 hr walk around inside. Stunning bay views, good snorkeling beach right at the base.<br><b>Submarine bunker:</b> The 650m Cold War tunnel cannot be entered (restricted military zone), but the massive blast doors and tunnel entrance are clearly visible from the road viewpoint — 25–30 min walk from parking along the bay.</p></div></div>
+        <div class="t-row"><div class="t-time">12:00</div><div class="t-dot"></div><div class="t-content"><h5>Continue to Himare · Check in · Pick up boat</h5><p>~20 min. Drop bags. Walk to harbour, collect your self-drive boat. <a href="https://boatrentalalbania.com/trip/boat-for-rent-himare/" target="_blank">boatrentalalbania.com</a> — €160/day (8 hrs), fuel included.</p></div></div>
+      </div>
+      <div class="beach-block">
+        <h5>⛵ Boat day from Himare — 12:30–17:30 · Wild beaches, caves, perfect snorkeling</h5>
+        <p><b>North from Himare:</b> Aquarium Bay (Gjiri i Akuariumit) — crystal-clear rocky cove, perfect snorkeling over rock formations. Continue to Gjipe Beach — secret canyon beach at the mouth of a gorge, only by boat or 45-min hike.<br><b>Sea caves:</b> Pirate Cave and Pigeon Cave — float the boat into the entrance, GoPro the cavernous interior.<br><b>Hidden coves:</b> Find one with zero other people. Drop anchor, swim, float.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">17:30</div><div class="t-dot"></div><div class="t-content"><h5>Return boat to harbour</h5><p>Evening snorkel at Livadhi/Llamani cove (rocky, exceptional clarity — best snorkeling on the whole Riviera). Gear hire ~€5.</p></div></div>
+        <div class="t-row"><div class="t-time">20:00</div><div class="t-dot"></div><div class="t-content"><h5>Harbour dinner</h5><p>Grilled octopus, fresh fish, local rosé. Waterfront tavernas in Himare. ~€12–15pp.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3</span><span class="tag ta">Boat €160 total (€53pp) · Porto Palermo fortress 300 Lek pp</span><span class="tag tc">Book boat night before!</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 4<br>9 Jun</div>
+      <div style="flex:1"><div class="day-title">Drive Himare → Berat · UNESCO old town · 4×4 tour OR afternoon rest</div><div class="day-meta">All 3 · Drive day + Berat arrival · Stay: Berat</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-sea">Drive is ~2.5 hrs (Himare → Berat via Fier). Arrive pre-lunch (~12:30). Eat in Berat, explore the UNESCO heritage in the afternoon, optional 4×4 tour if energy allows. Save the big physical activities for Day 5.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">09:00</div><div class="t-dot"></div><div class="t-content"><h5>Check out Himare · Drive to Berat</h5><p>~2.5 hrs via Fier. Pleasant drive through Albanian plains. Arrive ~12:00.</p></div></div>
+        <div class="t-row"><div class="t-time">12:30</div><div class="t-dot"></div><div class="t-content"><h5>Lunch in Berat</h5><p>Arrive, check in, eat. <b>Tavë kosi</b> (baked lamb in yogurt) is the local dish. Riverside restaurants are good. ~€8pp.</p></div></div>
+        <div class="t-row"><div class="t-time">14:00</div><div class="t-dot"></div><div class="t-content"><h5>Berat UNESCO old town walk</h5><p>Walk the Mangalem quarter (Muslim) and Gorica quarter (Christian), connected by the old bridge. Up to Berat Castle for the afternoon light view (free entry). The "thousand windows" effect is stunning from below and above. 2 hrs.</p></div></div>
+        <div class="t-row"><div class="t-time">16:30</div><div class="t-dot"></div><div class="t-content"><h5>Option: beratcitytours.com 4×4 tour (if pre-booked)</h5><p>If booked: Self-drive 4×4, ~3 hrs, €60/car. Choose: <b>Sotira Waterfall + Lakes of Dardhe</b> or <b>Tomorr Mountain + Lake of Dardhe</b>. If not: rest, explore the evening market, book tomorrow's rafting.</p></div></div>
+        <div class="t-row"><div class="t-time">Evening</div><div class="t-dot"></div><div class="t-content"><h5>Dinner + plan Day 5</h5><p>Riverside restaurants. ~€9pp. Confirm: rafting booking at Osumi Canyon + decide on Tomorr start time (06:00 or 07:00).</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3</span><span class="tag tb">Stay: Berat ~€40–55/night</span><span class="tag ta">4×4 tour optional: €60/car (~€20pp)</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 5<br>10 Jun</div>
+      <div style="flex:1"><div class="day-title">Mt Tomorr hike (2,416m) · Osumi Canyon rafting · Drive to Tirana</div><div class="day-meta">All 3 · Big day · Night in Tirana</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-coral"><b>The hardest day — but the most epic.</b> Tomorr hike is 6 hrs + drive to trailhead. Rafting adds 3 hrs. You then drive ~2 hrs to Tirana. This only works if you start at 06:00 and move efficiently.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">06:00</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Dardhe trailhead (40 min)</h5><p>Park at the trailhead as the sun rises. Pack 2L water each, snacks, jacket. Hiking boots essential.</p></div></div>
+        <div class="t-row"><div class="t-time">06:45</div><div class="t-dot"></div><div class="t-content"><h5>Mt Tomorr summit hike begins</h5><p>8 km, 1,450m elevation gain, ~6 hrs total (up + down). Rocky alpine terrain. Albania's most sacred mountain. Near-zero tourists. GoPro time-lapse on ascent.</p></div></div>
+        <div class="t-row"><div class="t-time">~10:30</div><div class="t-dot"></div><div class="t-content"><h5>Summit — 2,416 m</h5><p>360° views across southern Albania and into Greece on clear days. Summit photo. 30 min up top.</p></div></div>
+        <div class="t-row"><div class="t-time">~13:00</div><div class="t-dot"></div><div class="t-content"><h5>Return to Berat · Big lunch</h5><p>Grilled trout — you've earned it. ~€7pp. 30 min eat + rest.</p></div></div>
+        <div class="t-row"><div class="t-time">14:30</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Corovode · Osumi Canyon rafting</h5><p>~1 hr drive. Dramatic 30m canyon walls, June water levels ideal. <a href="https://www.albrafting.org/tour/rafting-osumi-canyon-top-10-albania-tours" target="_blank">Albania Rafting Group</a> — ~€45pp, pre-booked. 2–3 hrs on water.</p></div></div>
+        <div class="t-row"><div class="t-time">19:00</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Tirana (~2 hrs)</h5><p>Check into Tirana Blloku apartment. Quick dinner nearby. Airport run at 04:00.</p></div></div>
+        <div class="t-row"><div class="t-time">22:30</div><div class="t-dot"></div><div class="t-content"><h5>Sleep · Set alarms</h5><p>3rd person: flight at 06:00. Depart apartment 04:00. Drop at TIA by 04:45. Set multiple alarms.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3</span><span class="tag tc">06:00 start!</span><span class="tag ta">Rafting €45pp — pre-book</span><span class="tag tb">Night: Tirana apt ~€50–65/night</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num all">Day 6<br>11 Jun</div>
+      <div style="flex:1"><div class="day-title">04:00 airport drop · Sleep in · Tirana · Bunk'Art · Cable car · Zipline · Evening</div><div class="day-meta">All 3 until 04:45 · then 2 · Stay: Tirana</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-sea"><b>Airport logistics (3rd person):</b> Flight at 06:00. Depart Tirana apartment at 04:00 — TIA is 30 min away. Drop at departures by 04:45. Return to apartment and sleep until 10:00.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">04:00</div><div class="t-dot"></div><div class="t-content"><h5>Drive 3rd person to TIA</h5><p>~30 min. Drop at departures by 04:45. Return to apartment. Sleep.</p></div></div>
+        <div class="t-row"><div class="t-time">10:00</div><div class="t-dot"></div><div class="t-content"><h5>Wake up · Late breakfast in Blloku</h5><p>Blloku district has great cafés. Tirana's best flat white. ~€4.</p></div></div>
+        <div class="t-row"><div class="t-time">12:00</div><div class="t-dot"></div><div class="t-content"><h5>Bunk'Art 1 or Bunk'Art 2</h5><p><b>Bunk'Art 1:</b> 5-storey Cold War nuclear bunker — full history of Albanian communism. €5. 2 hrs.<br><b>Bunk'Art 2:</b> Soviet bunker under the Interior Ministry — 5 floors underground, contemporary art. €4. 1.5 hrs.</p></div></div>
+        <div class="t-row"><div class="t-time">14:30</div><div class="t-dot"></div><div class="t-content"><h5>Dajti Mountain cable car</h5><p>Dajti Ekspres — scenic gondola up Mt Dajti (1,613m). ~€8pp return. 20 min each way. Panoramic Tirana view. Restaurant at the top.</p></div></div>
+        <div class="t-row"><div class="t-time">17:00</div><div class="t-dot"></div><div class="t-content"><h5>Zipline Albania — Petrelë (15 km south of Tirana)</h5><p>1,250m long — Balkans' longest zipline. Up to 100 km/h. ~90 sec ride. Views of Petrelë castle. €15–18pp. Open 10:00–19:00. <a href="https://zipline.al" target="_blank">zipline.al</a></p></div></div>
+        <div class="t-row"><div class="t-time">20:00</div><div class="t-dot"></div><div class="t-content"><h5>Blloku evening</h5><p>Beer €2–3. <b>Radio Bar</b>, <b>Hemingway Bar</b> rooftop, <b>BLOCK</b>.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tg">All 3 until 04:45</span><span class="tag tb">Then 2 people</span><span class="tag tg">Zipline €15–18pp</span><span class="tag tg">Cable car ~€8pp</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num two">Day 7<br>12 Jun</div>
+      <div style="flex:1"><div class="day-title">Lake Bovilla — ATV · Gamti hike · Lunch + dinner at Bovilla Restaurant</div><div class="day-meta">2 people · Full mountain day · Stay: Tirana</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-sage"><b>ATV then hike — confirmed feasible.</b> Moto Rent Bovilla operates at the base of the lake (7–8 km from Tirana city centre). The ATV tour includes a 40-min off-road ride to the lake + 10-min uphill to the panoramic viewpoint where the Bovilla Restaurant sits. Then you hike Gamti (30–45 min up, metal stairs + rocky path). Lunch and dinner both available at Bovilla Restaurant — <b>reserve a view table in advance</b>. Note: swimming is prohibited (drinking water reservoir).</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">08:30</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Moto Rent Bovilla base</h5><p>~30–40 min from Tirana centre. Google Maps: "Moto Rent Bovilla". Road is unpaved and bumpy.</p></div></div>
+        <div class="t-row"><div class="t-time">09:15</div><div class="t-dot"></div><div class="t-content"><h5>ATV tour — Moto Rent Bovilla</h5><p>40-min off-road ride through mountain trails with lake views. Then 10-min uphill ATV ride to the panoramic viewpoint + Bovilla Restaurant. ~€35–40pp.</p></div></div>
+        <div class="t-row"><div class="t-time">11:00</div><div class="t-dot"></div><div class="t-content"><h5>Gamti Mountain viewpoint hike</h5><p>From the restaurant/ATV drop-off point: 30–45 min steep hike up metal stairs bolted into the mountainside (€1pp trail entry). Panoramic views over the turquoise reservoir. Don't miss this.</p></div></div>
+        <div class="t-row"><div class="t-time">12:30</div><div class="t-dot"></div><div class="t-content"><h5>Lunch at Bovilla Restaurant</h5><p>Albanian cuisine with best-in-Albania views over the turquoise reservoir. Reserve the view table in advance. ~€10pp.</p></div></div>
+        <div class="t-row"><div class="t-time">14:30</div><div class="t-dot"></div><div class="t-content"><h5>Explore the lake area · Canyon viewpoint</h5><p>Walk around the Bovilla Canyon viewpoint area. Photoshoots. Rest. The lake colour in afternoon light is spectacular.</p></div></div>
+        <div class="t-row"><div class="t-time">17:00</div><div class="t-dot"></div><div class="t-content"><h5>Dinner at Bovilla Restaurant or return Tirana</h5><p>Stay for dinner (the views shift beautifully in evening light) or drive back to Tirana (~40 min) and eat in Blloku.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tb">2 people</span><span class="tag ta">ATV ~€35–40pp</span><span class="tag tg">Gamti hike €1pp trail</span><span class="tag tc">Reserve Bovilla Restaurant!</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num two">Day 8<br>13 Jun</div>
+      <div style="flex:1"><div class="day-title">Ohrid, North Macedonia — guided tour · 🪂 Paragliding + SUP · Flixbus back</div><div class="day-meta">2 people · Cross-border adventure · Return by Flixbus ~21:00</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-coral"><b>Leave car in Tirana — do NOT drive to North Macedonia</b> without paying for a border permit + Green Card (€15–150 extra). Instead: book a <b>guided day tour from Tirana</b> that includes pickup, driver, and local Ohrid guide. Then do paragliding + SUP independently once the tour ends, and return via Flixbus. Buy Flixbus Ohrid→Tirana ticket in advance (18:00 departure → 21:00 arrival, ~€15–20pp).</div>
+      <div class="hl-sage"><b>Recommended tour (book via GetYourGuide):</b> "From Tirana: Guided Day Trip to Ohrid with Transfer" — pickup from Tirana hotel ~07:30, local guide in Ohrid, Church of St John at Kaneo, Bay of Bones museum, Samuil's Fortress, old bazaar, St Naum Monastery. ~€30–45pp. Tour drops you back near Ohrid town centre ~15:30–16:00.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">07:00</div><div class="t-dot"></div><div class="t-content"><h5>Pickup from Tirana Blloku apartment</h5><p>Air-conditioned minibus/van. ~2.5 hr drive to Ohrid via Albanian border crossing. Have passports ready.</p></div></div>
+        <div class="t-row"><div class="t-time">10:00</div><div class="t-dot"></div><div class="t-content"><h5>Arrive Ohrid · Guided old town walk</h5><p>Church of Saint John at Kaneo · Samuil's Fortress · Church of Saint Sophia · Ancient Hellenistic Theatre.</p></div></div>
+        <div class="t-row"><div class="t-time">12:00</div><div class="t-dot"></div><div class="t-content"><h5>Bay of Bones Museum + St Naum Monastery</h5><p>Bay of Bones: Reconstructed Bronze Age stilt village. St Naum: 10th century, right on the Albanian border, peacocks wandering the grounds. Local lunch at a lakeside restaurant (~€10pp) — order Ohrid trout.</p></div></div>
+        <div class="t-row"><div class="t-time">15:30</div><div class="t-dot"></div><div class="t-content"><h5>Break from group · Head to paragliding</h5><p>Walk or taxi to <b>Fly Ohrid</b> (flyohrid.com) or <b>Paragliding Ohrid</b> (paraglidingohrid.com). Pre-booked tandem flight from Galichica mountain (1,700m) with <b>free 1-hr SUP session included</b> at Cuba Libre Beach Bar. GoPro photos and video included. €69–79pp.</p></div></div>
+        <div class="t-row"><div class="t-time">16:00</div><div class="t-dot"></div><div class="t-content"><h5>🪂 PARAGLIDING over Lake Ohrid</h5><p>Jeep drive up to 1,700m Galichica launch point. 15–20 min tandem flight over the UNESCO lake. GoPro video shared via Google Drive. Allow ~2 hrs total for both of you to fly.</p></div></div>
+        <div class="t-row"><div class="t-time">🏄</div><div class="t-dot"></div><div class="t-content"><h5>Free 1-hr SUP at Cuba Libre Beach Bar</h5><p>Included with the paragliding booking. Paddle out on the impossibly clear turquoise lake. Swim. Relax.</p></div></div>
+        <div class="t-row"><div class="t-time">17:45</div><div class="t-dot"></div><div class="t-content"><h5>Flixbus Ohrid → Tirana (18:00 departure)</h5><p>Walk or taxi to Ohrid central bus station (~5 min). <b>Flixbus 18:00</b> → arrives Tirana East Gate ~21:00. ~€15–20pp. Book online in advance. Taxi from East Gate to Blloku ~€5.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag tb">2 people</span><span class="tag tc">Paragliding — PRE-BOOK</span><span class="tag ta">Paragliding €69–79pp · SUP free · Tour ~€35–45pp · Flixbus ~€17pp</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num two" style="background:linear-gradient(135deg,#8B3A6B,#c4547e)">Day 9<br>14 Jun</div>
+      <div style="flex:1"><div class="day-title">🎂 BIRTHDAY — Kruja castle morning · Dajti sunset · Birthday dinner + Blloku night</div><div class="day-meta">2 people · Your birthday · Stay: Tirana</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="hl-coral"><b>It's your birthday — 14 June.</b> Kruja in the morning for history + best views, Dajti cable car in the afternoon (skip it if you did Day 6), then a birthday dinner at the best restaurant in Tirana followed by Blloku til late.</div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">09:00</div><div class="t-dot"></div><div class="t-content"><h5>Drive to Kruja (45 min from Tirana)</h5><p><b>Kruja Castle + National History Museum:</b> Hilltop fortress of the Albanian national hero Skanderbeg. Museum inside covers the fight against the Ottomans. Entry ~€3. Stunning views over the plains to the Adriatic on a clear morning.</p></div></div>
+        <div class="t-row"><div class="t-time">10:30</div><div class="t-dot"></div><div class="t-content"><h5>Kruja Bazaar — birthday shopping</h5><p>One of the best traditional bazaars in the Balkans. Copper, hand-embroidered textiles, wool rugs. Lunch at a traditional restaurant in the bazaar (~€8pp).</p></div></div>
+        <div class="t-row"><div class="t-time">13:00</div><div class="t-dot"></div><div class="t-content"><h5>Return to Tirana · Afternoon free</h5><p>Wander Blloku. Visit Pazari i Ri (the city's best fresh market). Coffee at one of the design-forward Blloku cafés. Rest, shower, get ready for the evening.</p></div></div>
+        <div class="t-row"><div class="t-time">16:30</div><div class="t-dot"></div><div class="t-content"><h5>Dajti Mountain cable car (optional — skip if did Day 6)</h5><p>Dajti Ekspres gondola to 1,613m. Go for the late afternoon golden-hour light. ~€8pp return.</p></div></div>
+        <div class="t-row"><div class="t-time">19:30</div><div class="t-dot"></div><div class="t-content"><h5>🎂 Birthday dinner — Mullixhiu</h5><p><b>Mullixhiu</b> (Rruga Ismail Qemali, Tirana) — the definitive Albanian fine dining experience. Farm-to-table Albanian cuisine by chef Bledar Kola. Reserve in advance. Tell them it's a birthday. Budget ~€25–35pp.</p></div></div>
+        <div class="t-row"><div class="t-time">21:30</div><div class="t-dot"></div><div class="t-content"><h5>Blloku birthday night</h5><p>Start at <b>Hemingway Bar</b> (rooftop terrace) for cocktails. Then <b>Radio Bar</b> for the crowd. Beer €2–3. Cocktails €6–8.</p></div></div>
+      </div>
+      <div style="margin-top:.75rem"><span class="tag" style="background:linear-gradient(135deg,#8B3A6B,#c4547e);color:#fff">🎂 Birthday!</span><span class="tag tb">2 people</span><span class="tag tc">Reserve Mullixhiu in advance</span></div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-num fly">Day 10<br>15 Jun</div>
+      <div style="flex:1"><div class="day-title">Return car at TIA · Fly home</div><div class="day-meta">TIA → EIN · 06:00 flight</div></div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">03:30</div><div class="t-dot"></div><div class="t-content"><h5>Wake up · Load car</h5><p>Bags packed the night before. Multiple alarms.</p></div></div>
+        <div class="t-row"><div class="t-time">04:00</div><div class="t-dot"></div><div class="t-content"><h5>Drive to TIA + return car</h5><p>~30 min. Return car to Rentfromlocals at airport. Allow 20 min for check-out paperwork. Be at the terminal by 04:30.</p></div></div>
+        <div class="t-row"><div class="t-time">04:30</div><div class="t-dot"></div><div class="t-content"><h5>Check in + security</h5><p>Wizzair typically opens check-in 2 hrs before. Through security, grab a final Albanian coffee airside.</p></div></div>
+        <div class="t-row"><div class="t-time">06:00</div><div class="t-dot"></div><div class="t-content"><h5>Depart TIA → EIN</h5><p>Home. Exhausted. Tanned. Already planning the next one.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-sea" style="margin-top:1.5rem">
+    <h3>Removed from main plan — why</h3>
+    <div style="font-size:13px;color:#555;line-height:1.85">
+      <b style="color:var(--ink)">Gjirokaster:</b> Would add 2 hrs to Day 1 drive. Good Ottoman city but you're seeing Berat (UNESCO, same vibe, better).<br>
+      <b style="color:var(--ink)">Permet:</b> Vjosa river and thermal baths are great, but it's a 3-hr detour from the main route.<br>
+      <b style="color:var(--ink)">Dhermi beach:</b> You'll see equally wild and prettier beaches from the boat (Aquarium Bay, Gjipe).<br>
+      <b style="color:var(--ink)">Llogara Pass paragliding:</b> Moved to Ohrid (Day 8) — more spectacular backdrop (Lake Ohrid UNESCO) with SUP included.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ACTIVITIES ══════════════════════ -->
+<div id="s-activities" class="section">
+  <p style="font-size:13px;color:#888;margin-bottom:1rem">Click cards to add to your running total. Prices are per person unless noted.</p>
+  <div style="height:8px"></div>
+  <div class="sec-hdr">🪂 Adventure &amp; hikes</div>
+  <div class="act-grid" id="actGrid-adventure"></div>
+  <div class="sec-hdr">🏍 ATV &amp; 4×4 tours</div>
+  <div class="act-grid" id="actGrid-tours"></div>
+  <div class="sec-hdr">🌊 Water &amp; beaches</div>
+  <div class="act-grid" id="actGrid-water"></div>
+  <div class="sec-hdr">🏛 Culture &amp; sights</div>
+  <div class="act-grid" id="actGrid-culture"></div>
+  <div style="height:80px"></div>
+</div>
+
+<!-- ══════════════════════ BEACHES ══════════════════════ -->
+<div id="s-beaches" class="section">
+  <p style="font-size:13px;color:#888;margin-bottom:1rem">Every beach on the route. Sea temperature June: 22–24°C (Ionian) · 20–22°C (Adriatic).</p>
+  <div class="beach-grid">
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#0d7a55,#1fba85)">KSAMIL</div><div class="bcard-body"><h4>Ksamil <span class="tag ta" style="font-size:10px">Day 2 · 4 hrs</span></h4><p>"Albania's Maldives." Sandy, shallow, Caribbean turquoise. Offshore islands to swim to. Most photogenic beach of the trip. Sunbed ~€15.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#1a5a7a,#3a8ab0)">LIVADHI / HIMARE</div><div class="bcard-body"><h4>Livadhi <span class="tag tg" style="font-size:10px">Day 3 evening</span></h4><p>Rocky coves with the best snorkeling on the entire coast. Gear hire ~€5. Exceptional clarity — shoot upward toward the light.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#2a5a3a,#4a9a6a)">AQUARIUM BAY</div><div class="bcard-body"><h4>Gjiri i Akuariumit <span class="tag tc" style="font-size:10px">Day 3 · by boat</span></h4><p>Crystal-clear cove with dramatic rock formations. Best snorkeling underwater habitat north of Himare. Hidden gem.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#3c3489,#7f77dd)">GJIPE</div><div class="bcard-body"><h4>Gjipe Beach <span class="tag tc" style="font-size:10px">Day 3 · by boat</span></h4><p>Secret beach at mouth of a gorge canyon. Only by boat or 45-min hike. Wild, undeveloped, dramatic walls. 1–1.5 hrs anchor stop.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#5a2a1a,#9a4a2a)">PIRATE CAVE</div><div class="bcard-body"><h4>Pirate Cave + Pigeon Cave <span class="tag tc" style="font-size:10px">Day 3 · by boat</span></h4><p>Float the boat into the cave entrance. GoPro the interior. Otherworldly. Pirate Cave is the bigger of the two.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#1a6b7a,#27a0ba)">PORTO PALERMO</div><div class="bcard-body"><h4>Porto Palermo <span class="tag tw" style="font-size:10px">Day 3 stop</span></h4><p>Natural beach right at the foot of Ali Pasha fortress. Shallow, cold (freshwater river feeds in), sandy base.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#1a3a7a,#2a6acd)">LAKE OHRID</div><div class="bcard-body"><h4>Lake Ohrid (SUP) <span class="tag tb" style="font-size:10px">Day 8</span></h4><p>One of Europe's oldest and deepest lakes — impossibly clear turquoise-blue. Free 1-hr SUP session included with paragliding.</p></div></div>
+    <div class="bcard"><div class="bcard-img" style="background:linear-gradient(135deg,#2c3e50,#4a6380)">HIDDEN COVES</div><div class="bcard-body"><h4>Your secret cove <span class="tag tb" style="font-size:10px">Day 3 · boat choice</span></h4><p>The best beach of the trip will be one you discover yourself from the boat — no name, no people. Drop anchor. Swim. Float.</p></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ BUDGET ══════════════════════ -->
+<div id="s-budget" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Flights</div><div class="metric-value" style="font-size:1.4rem">€130</div><div class="metric-sub">pp return EIN–TIA</div></div>
+    <div class="metric"><div class="metric-label">Accommodation</div><div class="metric-value" style="font-size:1.4rem">€130–200</div><div class="metric-sub">pp · 9 nights</div></div>
+    <div class="metric"><div class="metric-label">Car total</div><div class="metric-value" style="font-size:1.4rem">€288</div><div class="metric-sub">9 days · €32/day</div></div>
+    <div class="metric"><div class="metric-label">All-in range</div><div class="metric-value" style="font-size:1.4rem">€750–970</div><div class="metric-sub">pp incl. flights</div></div>
+  </div>
+
+  <div class="card card-sage">
+    <h3>Accommodation — criteria only (apartments, no hostels)</h3>
+    <table class="budget-table">
+      <tr><td style="color:#888;width:58%">Nights 1–2: Sarande · apartment for 3 · central or sea-facing</td><td>Good price: €45–60/night</td></tr>
+      <tr><td style="color:#888">Night 3–4: Himare · apartment for 3 · near harbour/sea view</td><td>Good price: €50–70/night</td></tr>
+      <tr><td style="color:#888">Nights 4–5: Berat · apartment for 3 · near Mangalem / old town</td><td>Good price: €40–55/night</td></tr>
+      <tr><td style="color:#888">Nights 5–9: Tirana Blloku · apartment for 2–3</td><td>Good price: €50–70/night</td></tr>
+      <tr class="budget-total"><td>Total accommodation (9 nights)</td><td>€130–200pp</td></tr>
+    </table>
+    <p style="font-size:12px;color:#aaa;margin-top:.5rem">Airbnb and Booking.com. Filter: "apartment" or "studio," min 8.0+ rating, private bathroom, kitchen, free cancellation. Book 4–6 weeks ahead for June.</p>
+  </div>
+
+  <div class="card">
+    <h3>Full trip — per person</h3>
+    <table class="budget-table">
+      <tr><td style="color:#888">Accommodation (9 nights, split 3 then 2)</td><td>€130–200</td></tr>
+      <tr><td style="color:#888">Food &amp; drink (~€15–20/day, eating local)</td><td>€90–140</td></tr>
+      <tr><td style="color:#888">Car + fuel (€32/day × 9 + ~€120 fuel, split 3 then 2)</td><td>€80–120</td></tr>
+      <tr><td style="color:#888">Ohrid guided tour (GetYourGuide, pickup incl.)</td><td>€35–45</td></tr>
+      <tr><td style="color:#888">Paragliding Ohrid (GoPro + free SUP incl.)</td><td>€69–79</td></tr>
+      <tr><td style="color:#888">Flixbus Ohrid → Tirana return</td><td>€15–20</td></tr>
+      <tr><td style="color:#888">Boat rental — full day self-drive Himare (€160 ÷ 3)</td><td>€54</td></tr>
+      <tr><td style="color:#888">Osumi Canyon rafting</td><td>€45</td></tr>
+      <tr><td style="color:#888">ATV — Moto Rent Bovilla</td><td>€35–40</td></tr>
+      <tr><td style="color:#888">Zipline Petrelë</td><td>€15–18</td></tr>
+      <tr><td style="color:#888">Cable car Dajti</td><td>€8</td></tr>
+      <tr><td style="color:#888">Porto Palermo fortress, Bunk'Art, Blue Eye, snorkel, museums</td><td>€30–45</td></tr>
+      <tr><td style="color:#888">beratcitytours 4×4 tour optional (€60 ÷ 3)</td><td>€20</td></tr>
+      <tr class="budget-total"><td>Total on ground</td><td>€620–810</td></tr>
+      <tr><td style="color:#888">+ Flights</td><td>€130</td></tr>
+      <tr class="budget-total"><td>Total per person</td><td>€750–940</td></tr>
+    </table>
+  </div>
+
+  <div class="hl-gold" style="border-radius:var(--radius);padding:.9rem 1.1rem;margin:.6rem 0;font-size:13px;line-height:1.65;background:var(--gold-light);border:1px solid #d4af70;color:#7a5518">
+    <b>Money tips:</b> Carry Lek (ALL) — many rural spots and markets are cash-only. EUR accepted widely at tourist businesses. 1 EUR ≈ 100–105 ALL. Use Revolut or Wise to avoid ATM fees. Fill up the car before heading south of Fier. A full meal rarely costs more than €10pp outside Tirana.
+  </div>
+
+  <div class="card card-coral" style="margin-top:1.25rem">
+    <h3>Actual Spend Tracker</h3>
+    <p style="font-size:12px;color:#888;margin-bottom:1rem">Enter what you actually paid — synced across all devices.</p>
+    <table class="budget-table">
+      <tr><td style="color:#888">Flights (total pp)</td><td><input class="budget-input" id="budget-input-flights" type="number" min="0" placeholder="€" oninput="handleBudgetInput('flights',this.value)"/></td></tr>
+      <tr><td style="color:#888">Accommodation (your share)</td><td><input class="budget-input" id="budget-input-accommodation" type="number" min="0" placeholder="€" oninput="handleBudgetInput('accommodation',this.value)"/></td></tr>
+      <tr><td style="color:#888">Food &amp; drink</td><td><input class="budget-input" id="budget-input-food" type="number" min="0" placeholder="€" oninput="handleBudgetInput('food',this.value)"/></td></tr>
+      <tr><td style="color:#888">Car + fuel (your share)</td><td><input class="budget-input" id="budget-input-car" type="number" min="0" placeholder="€" oninput="handleBudgetInput('car',this.value)"/></td></tr>
+      <tr><td style="color:#888">Activities (total paid)</td><td><input class="budget-input" id="budget-input-activities_total" type="number" min="0" placeholder="€" oninput="handleBudgetInput('activities_total',this.value)"/></td></tr>
+      <tr><td style="color:#888">Other</td><td><input class="budget-input" id="budget-input-other" type="number" min="0" placeholder="€" oninput="handleBudgetInput('other',this.value)"/></td></tr>
+      <tr class="budget-total"><td>Total actual spend</td><td id="budget-actual-total">€0</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ BOOKING CHECKLIST ══════════════════════ -->
+<div id="s-booking" class="section">
+  <p style="font-size:13px;color:#888;margin-bottom:.25rem">Step-by-step booking guide. Click items to check them off. Do activities and accommodation first — June fills up.</p>
+
+  <div class="check-cat">🏠 Accommodation — book 4–6 weeks before</div>
+
+  <div class="checklist-item" data-key="check_sarande_apt" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Sarande apartment · Nights 1–2 (6–7 Jun)</div>
+      <div class="check-detail">Airbnb or Booking.com — search "apartment Sarande Albania." For 3. Private bathroom + kitchen. Central or sea-facing. Min rating 8.0+. Free cancellation. Ask about parking.</div>
+      <span class="check-price cp-accom">Good rate: €45–60/night total</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_himare_apt" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Himare apartment · Nights 3–4 (8–9 Jun)</div>
+      <div class="check-detail">Search "apartment Himare Albania." Near harbour (walk to boat pickup). Sea view preferred. For 3. Ask host about parking. Confirm flexible check-in — you'll arrive from Porto Palermo by midday.</div>
+      <span class="check-price cp-accom">Good rate: €50–70/night total</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_berat_apt" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Berat apartment · Nights 4–5 (9–10 Jun)</div>
+      <div class="check-detail">Search "apartment Berat Albania." Near Mangalem quarter or old town. For 3. Less expensive than coast. Confirm flexible check-in (~12:30).</div>
+      <span class="check-price cp-accom">Good rate: €40–55/night total</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_tirana_apt" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Tirana Blloku apartment · Nights 5–9 (10–14 Jun)</div>
+      <div class="check-detail">Search "apartment Tirana Blloku" or "apartment Tirana center." Nights 5: 3 people. Nights 6–9: 2 people — same apartment is fine. Ask about street parking or nearby garage — car stays here until 15 Jun 04:00.</div>
+      <span class="check-price cp-accom">Good rate: €50–70/night total</span>
+    </div>
+  </div>
+
+  <div class="check-cat">🚗 Transport</div>
+
+  <div class="checklist-item" data-key="check_car" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Confirm car — Rentfromlocals</div>
+      <div class="check-detail">Fiat Sedici 4×4 or 500L. ~€32/day incl. full insurance. Confirm: pick-up TIA arrivals 6 Jun ~11:30, drop-off TIA 15 Jun ~04:00. Ask: 24hr emergency number, tyre change procedure, can all 3 of you drive? Bring EU licences.</div>
+      <span class="check-price cp-activity">~€288 total</span>
+    </div>
+  </div>
+
+  <div class="check-cat">🪂 Activities — book these in advance (June fills up)</div>
+
+  <div class="checklist-item" data-key="check_ohrid_tour" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Ohrid day tour — pickup from Tirana · Day 8 (13 Jun)</div>
+      <div class="check-detail">Book via GetYourGuide: search "From Tirana: Guided Day Trip to Ohrid with Transfer" — covers Church of St John, Samuil's Fortress, Bay of Bones museum, St Naum Monastery, local guide, pickup from your Blloku apartment ~07:30. Confirm it drops you in Ohrid town centre by ~15:30. <a href="https://www.getyourguide.com/tirana-l2468/" target="_blank">getyourguide.com</a></div>
+      <span class="check-price cp-activity">~€35–45pp · book now</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_paragliding" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Paragliding Ohrid — Fly Ohrid or Paragliding Ohrid · Day 8 (13 Jun)</div>
+      <div class="check-detail">Book independently, separate from the guided tour. <b>Fly Ohrid:</b> <a href="https://flyohrid.com" target="_blank">flyohrid.com</a> — flight from 1,700m €79pp, GoPro video included. <b>Paragliding Ohrid:</b> <a href="https://www.paraglidingohrid.com" target="_blank">paraglidingohrid.com</a> — same deal, flight from Galichica with <b>free 1-hr SUP at Cuba Libre Beach Bar included</b>. Book 15:30–16:00 slot.</div>
+      <span class="check-price cp-activity">€69–79pp · free SUP included · book now</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_flixbus" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Flixbus Ohrid → Tirana · Day 8 evening (13 Jun)</div>
+      <div class="check-detail">Book on <a href="https://flixbus.com" target="_blank">flixbus.com</a> for the <b>18:00 Ohrid departure</b> → arrives Tirana East Gate ~21:00. ~2h 50min journey. ~€15–20pp. Book online in advance (fills up in summer).</div>
+      <span class="check-price cp-activity">~€15–20pp · book in advance</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_mullixhiu" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">🎂 Reserve Mullixhiu for birthday dinner · Day 9 (14 Jun)</div>
+      <div class="check-detail">Mullixhiu is Tirana's best restaurant — farm-to-table Albanian cuisine, award-winning. Very popular in June. Reserve a table for 2 people at 19:30 on 14 June. Email or book via their website. Mention it's a birthday. Address: Rruga Ismail Qemali, Tirana. <a href="https://www.mullixhiu.al" target="_blank">mullixhiu.al</a></div>
+      <span class="check-price cp-activity">~€25–35pp · reserve ahead</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_boat" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Boat rental — boatrentalalbania.com · Himare · Day 3 (8 Jun)</div>
+      <div class="check-detail">Self-drive motorboat, 8 hrs (12:30–17:30 or flexible), fuel included, capacity 4. WhatsApp or online booking. Confirm: pick-up point at Himare harbour, emergency protocol, any licence requirement. <a href="https://boatrentalalbania.com/trip/boat-for-rent-himare/" target="_blank">boatrentalalbania.com</a></div>
+      <span class="check-price cp-activity">€160 total (~€53pp)</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_rafting" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Osumi Canyon rafting — Albania Rafting Group · Day 5 (10 Jun)</div>
+      <div class="check-detail">Pre-book online — fills in peak June. Plan 14:30–17:30 slot (after Tomorr hike). Meeting point at Corovode. Duration ~2–3 hrs on water. June water levels ideal. Bring water shoes. <a href="https://www.albrafting.org/tour/rafting-osumi-canyon-top-10-albania-tours" target="_blank">albrafting.org</a></div>
+      <span class="check-price cp-activity">~€45pp · book now</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_bovilla_rest" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Bovilla Restaurant — reserve view table for lunch (Day 7, 12 Jun)</div>
+      <div class="check-detail">The restaurant sits at the top of the Gamti viewpoint area with the best view of the reservoir. <b>Reserve a table in advance</b> — the view tables fill up. Google Maps: "Bovilla Restaurant." Plan lunch ~12:30. Optional: also book dinner (18:00) if staying all day.</div>
+      <span class="check-price cp-activity">~€10–12pp lunch</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_4x4_tour" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">beratcitytours.com 4×4 tour · Day 4 afternoon (9 Jun) — optional</div>
+      <div class="check-detail">Choose one: (1) Sotira Waterfall + Lakes of Dardhe, (2) Osum Canyon + Bogove Waterfall, or (3) Tomorr Mountain + Lake of Dardhe. ~€60/car / 8 hrs. Contact via <a href="https://beratcitytours.com" target="_blank">beratcitytours.com</a>. Book in advance — confirm afternoon start.</div>
+      <span class="check-price cp-activity">€60/car (~€20pp)</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_zipline" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Zipline Albania — Petrelë · Day 6 (11 Jun) afternoon</div>
+      <div class="check-detail">1,250m — Balkans' longest. ~90 sec ride at up to 100 km/h over the Erzen River valley. €15–18pp. Open 10:00–19:00. 15 km south of Tirana. <a href="https://zipline.al" target="_blank">zipline.al</a></div>
+      <span class="check-price cp-activity">€15–18pp</span>
+    </div>
+  </div>
+
+  <div class="check-cat">📋 Pre-trip admin</div>
+
+  <div class="checklist-item" data-key="check_maps" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Download offline Albania maps before leaving</div>
+      <div class="check-detail">Google Maps: download full Albania map. Maps.me: better for mountain tracks and trails. Signal is patchy south of Fier and around Bovilla. Download on at least 2 phones.</div>
+      <span class="check-price cp-free">Free</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_sim" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Vodafone Albania SIM — buy at TIA arrivals on Day 1</div>
+      <div class="check-detail">Available at airport on arrival. ~€5–10 for data SIM. Buy before leaving the terminal. One person with hotspot is enough. Alternatively, check if your EU plan covers Albania (many do now).</div>
+      <span class="check-price cp-activity">~€5–10</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_cash" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Cash — withdraw Lek at TIA arrivals ATM</div>
+      <div class="check-detail">~€200pp equivalent in Lek for first few days. Cash needed for: markets, roadside food, Porto Palermo fortress entry, Gamti trail entry, beach gear hire, rural restaurants. EUR accepted at tourist spots. 1 EUR ≈ 100–105 ALL.</div>
+      <span class="check-price cp-admin">Carry ~200pp in Lek</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_licences" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Driving licences + car rental paperwork</div>
+      <div class="check-detail">EU licences valid in Albania. Check all 3 licences are valid. Print/screenshot rental confirmation. Carry passports (border area near Sarande). Confirm with Rentfromlocals that multiple drivers are permitted on the booking.</div>
+      <span class="check-price cp-free">Admin — zero cost</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_gopro" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">GoPro Hero 4 — kit check</div>
+      <div class="check-detail">Pack: 2× spare batteries (no charging on boat/hike), 64GB+ SD card, chest mount (ATV + rafting + Tomorr hike), suction cup windscreen mount (coastal drive), selfie stick (river, underwater). Bring the housing even though Hero 4 is waterproof.</div>
+      <span class="check-price cp-free">Prep before leaving</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_snorkel" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Snorkel gear — buy cheap or bring from home</div>
+      <div class="check-detail">Hire available at Himare and Ksamil (~€5/day) but buying cheap sets in NL (~€15pp) is better — better fit, guaranteed availability, you'll snorkel on Day 2 (Ksamil), Day 3 (Porto Palermo beach + Aquarium Bay from boat + Livadhi evening).</div>
+      <span class="check-price cp-activity">€5 hire or €15 buy</span>
+    </div>
+  </div>
+
+  <div class="checklist-item" data-key="check_boots" onclick="toggleCheck(this)">
+    <div class="check-box"></div>
+    <div class="check-content">
+      <div class="check-title">Hiking boots for Tomorr hike (Day 5)</div>
+      <div class="check-detail">Proper hiking shoes are non-negotiable for Mt Tomorr — 1,450m elevation gain on rocky alpine terrain. Gamti at Bovilla also benefits from hiking shoes (metal stairs, loose rocks). Water sandals for boat day and rocky beaches.</div>
+      <span class="check-price cp-admin">Essential gear</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ NOTES ══════════════════════ -->
+<div id="s-notes" class="section">
+  <p style="font-size:13px;color:#888;margin-bottom:.25rem">Private notes for each person — auto-saved and synced in real time. Double-click a name to rename it.</p>
+  <div class="notes-grid">
+    <div class="note-panel">
+      <div class="note-header">
+        <span class="note-person">Alex</span>
+        <span class="note-saved" id="note-saved-alex"></span>
+      </div>
+      <textarea class="note-area" id="notes-alex" placeholder="Reminders, ideas, things to look up…" oninput="handleNote('alex',this.value)"></textarea>
+    </div>
+    <div class="note-panel">
+      <div class="note-header">
+        <span class="note-person" id="label-friend2" contenteditable="true" spellcheck="false" onblur="saveName('friend2',this.textContent)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">Friend 2</span>
+        <span class="note-hint">✎ click to rename</span>
+        <span class="note-saved" id="note-saved-friend2"></span>
+      </div>
+      <textarea class="note-area" id="notes-friend2" placeholder="Notes…" oninput="handleNote('friend2',this.value)"></textarea>
+    </div>
+    <div class="note-panel">
+      <div class="note-header">
+        <span class="note-person" id="label-friend3" contenteditable="true" spellcheck="false" onblur="saveName('friend3',this.textContent)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">Friend 3</span>
+        <span class="note-hint">✎ click to rename</span>
+        <span class="note-saved" id="note-saved-friend3"></span>
+      </div>
+      <textarea class="note-area" id="notes-friend3" placeholder="Notes…" oninput="handleNote('friend3',this.value)"></textarea>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="total-bar-wrap" id="totalBarWrap" style="display:none">
+  <div class="total-bar" id="totalBar">
+    <div><div class="lbl">Activities selected</div><div class="note" id="actCount">0 activities selected</div></div>
+    <div class="amount" id="totalAmount">€0</div>
+    <button onclick="clearAll()">Clear all</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+/* ── State ─────────────────────────────────────────────── */
+var state = {
+  checks: {},
+  acts: {},
+  notes: { alex: '', friend2: '', friend3: '' },
+  names: { friend2: 'Friend 2', friend3: 'Friend 3' },
+  budget: {}
+};
+
+function loadLocal() {
+  try {
+    var s = JSON.parse(localStorage.getItem('albania_app_v1') || '{}');
+    if (s.checks) Object.assign(state.checks, s.checks);
+    if (s.acts)   Object.assign(state.acts, s.acts);
+    if (s.notes)  Object.assign(state.notes, s.notes);
+    if (s.names)  Object.assign(state.names, s.names);
+    if (s.budget) Object.assign(state.budget, s.budget);
+  } catch(e) {}
+}
+
+function saveLocal() {
+  try { localStorage.setItem('albania_app_v1', JSON.stringify(state)); } catch(e) {}
+}
+
+/* ── Apply state → DOM ─────────────────────────────────── */
+function applyStateToUI() {
+  // Checklists
+  Object.keys(state.checks).forEach(function(key) {
+    var done = state.checks[key];
+    var el = document.querySelector('[data-key="' + key + '"]');
+    if (!el) return;
+    var box = el.querySelector('.check-box');
+    var title = el.querySelector('.check-title');
+    box.classList.toggle('done', done);
+    box.textContent = done ? '✓' : '';
+    title.classList.toggle('done-text', done);
+    el.classList.toggle('done-item', done);
+  });
+
+  // Activities (update visual if cards already rendered)
+  selected = Object.assign({}, state.acts);
+  Object.keys(state.acts).forEach(function(id) {
+    var el = document.getElementById('act-' + id);
+    if (!el) return;
+    el.classList.toggle('selected', !!state.acts[id]);
+    el.querySelector('.act-check').textContent = state.acts[id] ? '✓' : '';
+  });
+  updateTotal();
+
+  // Notes text
+  ['alex','friend2','friend3'].forEach(function(p) {
+    var el = document.getElementById('notes-' + p);
+    if (el && el.value !== (state.notes[p] || '')) el.value = state.notes[p] || '';
+  });
+
+  // Friend names
+  ['friend2','friend3'].forEach(function(p) {
+    var el = document.getElementById('label-' + p);
+    if (el) el.textContent = state.names[p] || ('Friend ' + (p === 'friend2' ? '2' : '3'));
+  });
+
+  // Budget inputs
+  Object.keys(state.budget).forEach(function(key) {
+    var el = document.getElementById('budget-input-' + key);
+    if (el && el.value !== state.budget[key]) el.value = state.budget[key] || '';
+  });
+  updateBudgetTotals();
+}
+
+/* ── Supabase ───────────────────────────────────────────── */
+var _sb = null;
+
+function initSupabase() {
+  if (typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL || SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+    setSyncStatus('', 'local only');
+    return;
+  }
+  try {
+    _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    setSyncStatus('syncing', 'connecting…');
+    loadFromSupabase().then(function() {
+      applyStateToUI();
+      setupRealtime();
+      setSyncStatus('connected', 'live sync');
+    }).catch(function(e) {
+      console.error('Supabase load error:', e);
+      setSyncStatus('error', 'offline');
+    });
+  } catch(e) {
+    console.error('Supabase init error:', e);
+    setSyncStatus('error', 'offline');
+  }
+}
+
+function loadFromSupabase() {
+  return _sb.from('albania_state').select('*').then(function(res) {
+    if (res.error) throw res.error;
+    (res.data || []).forEach(function(row) { applyRow(row.key, row.value); });
+    saveLocal();
+  });
+}
+
+function applyRow(key, value) {
+  if (key.startsWith('check_'))        { state.checks[key] = value === 'true'; }
+  else if (key.startsWith('act_'))     { state.acts[key.slice(4)] = value === 'true'; }
+  else if (key.startsWith('notes_'))   { var p = key.slice(6); if (p in state.notes) state.notes[p] = value || ''; }
+  else if (key.startsWith('name_'))    { var p2 = key.slice(5); if (p2 in state.names) state.names[p2] = value || state.names[p2]; }
+  else if (key.startsWith('budget_'))  { state.budget[key.slice(7)] = value || ''; }
+}
+
+function setupRealtime() {
+  _sb.channel('albania_sync')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'albania_state' }, function(payload) {
+      if (payload.new) {
+        applyRow(payload.new.key, payload.new.value);
+        saveLocal();
+        applyStateToUI();
+      }
+    })
+    .subscribe(function(status) {
+      if (status === 'SUBSCRIBED') setSyncStatus('connected', 'live sync');
+      else if (status === 'CHANNEL_ERROR') setSyncStatus('error', 'sync err');
+    });
+}
+
+function syncToSupabase(key, value) {
+  if (!_sb) return;
+  setSyncStatus('syncing', 'saving…');
+  _sb.from('albania_state')
+    .upsert({ key: key, value: value, updated_at: new Date().toISOString() }, { onConflict: 'key' })
+    .then(function(res) {
+      if (res.error) { console.error(res.error); setSyncStatus('error', 'save failed'); }
+      else setSyncStatus('connected', 'saved ✓');
+    });
+}
+
+var _syncTimers = {};
+function debouncedSync(key, value, delay) {
+  clearTimeout(_syncTimers[key]);
+  _syncTimers[key] = setTimeout(function() { syncToSupabase(key, value); }, delay || 700);
+}
+
+function setSyncStatus(cls, label) {
+  var dot = document.getElementById('syncDot');
+  var lbl = document.getElementById('syncLabel');
+  if (!dot || !lbl) return;
+  dot.className = 'sync-dot' + (cls ? ' ' + cls : '');
+  lbl.textContent = label;
+}
+
+/* ── Navigation ─────────────────────────────────────────── */
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('s-' + id).classList.add('active');
+  btn.classList.add('active');
+  var bar = document.getElementById('totalBarWrap');
+  if (bar) bar.style.display = id === 'activities' ? 'block' : 'none';
+  if (id === 'activities') renderActivities();
+}
+
+function toggleDay(hdr) {
+  var body = hdr.nextElementSibling;
+  var chev = hdr.querySelector('.day-chevron');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+
+/* ── Checklist ──────────────────────────────────────────── */
+function toggleCheck(item) {
+  var key = item.dataset.key;
+  var box = item.querySelector('.check-box');
+  var title = item.querySelector('.check-title');
+  var isDone = box.classList.contains('done');
+  box.classList.toggle('done', !isDone);
+  box.textContent = isDone ? '' : '✓';
+  title.classList.toggle('done-text', !isDone);
+  item.classList.toggle('done-item', !isDone);
+  state.checks[key] = !isDone;
+  saveLocal();
+  syncToSupabase(key, String(!isDone));
+}
+
+/* ── Activities ─────────────────────────────────────────── */
+var selected = {};
+var rendered = {};
+var activities = [
+  {id:'para_ohrid',cat:'adventure',emoji:'🪂',name:'Paragliding — Lake Ohrid (+ free SUP)',desc:'Tandem flight from 1,700m Galichica over UNESCO Lake Ohrid. GoPro video included. Free 1-hr SUP session at Cuba Libre Beach Bar. Jeep pickup included.',price:75,per:'pp',day:'Day 8',link:'https://www.paraglidingohrid.com',linkText:'paraglidingohrid.com'},
+  {id:'ohrid_tour',cat:'culture',emoji:'🏛️',name:'Ohrid guided day tour from Tirana',desc:'Pickup Tirana 07:30. St John Kaneo church, Bay of Bones museum, Samuil\'s Fortress, local lunch, St Naum Monastery. Returns you to Ohrid ~15:30.',price:40,per:'pp',day:'Day 8',link:'https://www.getyourguide.com/tirana-l2468/',linkText:'GetYourGuide'},
+  {id:'flixbus_ohrid',cat:'culture',emoji:'🚌',name:'Flixbus Ohrid → Tirana (18:00)',desc:'Return bus from Ohrid to Tirana. ~2h50m, arrives Tirana East Gate ~21:00. Book online in advance — fills in summer.',price:17,per:'pp',day:'Day 8 evening',link:'https://flixbus.com',linkText:'flixbus.com'},
+  {id:'tomorr',cat:'adventure',emoji:'⛰️',name:'Mount Tomorr hike (2,416 m)',desc:'8 km, 1,450m elevation gain, ~6 hrs. Albania\'s most sacred mountain. Near-zero tourists. 360° views. Start 06:00 from Berat.',price:0,per:'',day:'Day 5 morning',link:'https://beratcitytours.com/hiking-in-tomorr-mountain-albania/',linkText:'Trail guide'},
+  {id:'rafting',cat:'adventure',emoji:'🚣',name:'Osumi Canyon rafting',desc:'Dramatic whitewater through 30m canyon walls near Berat. June levels ideal. ~2–3 hrs. Pre-book.',price:45,per:'pp',day:'Day 5 afternoon',link:'https://www.albrafting.org/tour/rafting-osumi-canyon-top-10-albania-tours',linkText:'albrafting.org'},
+  {id:'zipline',cat:'adventure',emoji:'🪁',name:'Zipline Petrelë — Balkans\' longest',desc:'1,250m zipline over the Erzen River valley. Up to 100 km/h, ~90 sec flight. Views of 6th-century Petrelë castle. 15 km from Tirana.',price:17,per:'pp',day:'Day 6 afternoon',link:'https://zipline.al',linkText:'zipline.al'},
+  {id:'bovilla_hike',cat:'adventure',emoji:'🏔️',name:'Mount Gamti hike — Bovilla',desc:'30–45 min steep climb on metal stairs bolted to the cliff face. Panoramic views over turquoise reservoir. €1 trail entry. One of Albania\'s best views.',price:1,per:'pp trail',day:'Day 7',link:'',linkText:''},
+  {id:'atv_bovilla',cat:'tours',emoji:'🏍️',name:'ATV — Moto Rent Bovilla',desc:'40-min off-road trail ride through mountain tracks with lake views, then 10-min uphill to panoramic viewpoint + restaurant. Safety briefing included.',price:38,per:'pp (est.)',day:'Day 7',link:'https://www.ariatravelalbania.com/activity/atv-ride-in-bovilla-lake-tour-quad-bikes/',linkText:'Aria Travel Albania'},
+  {id:'tour_sotira',cat:'tours',emoji:'🚙',name:'Self-drive 4×4 — Sotira Waterfall + Lakes of Dardhe',desc:'beratcitytours.com — 8 hrs, self-drive 4×4 with guide. Sotira waterfall and mountain lakes above Berat. €60/car total.',price:20,per:'pp (÷3, €60/car)',day:'Day 4 optional',link:'https://beratcitytours.com',linkText:'beratcitytours.com'},
+  {id:'tour_tomorr4x4',cat:'tours',emoji:'🚙',name:'4×4 tour — Tomorr Mountain + Lake of Dardhe',desc:'beratcitytours.com — drive the Tomorr area without the full summit hike. Lake of Dardhe views, guide included. €60/car.',price:20,per:'pp (÷3, €60/car)',day:'Day 4 optional',link:'https://beratcitytours.com',linkText:'beratcitytours.com'},
+  {id:'boat',cat:'water',emoji:'⛵',name:'Self-drive boat — full day Himare',desc:'8 hrs, fuel included. Sea caves (Pirate Cave, Pigeon Cave), Aquarium Bay, Gjipe Beach, hidden coves. Total freedom.',price:54,per:'pp (€160 total ÷3)',day:'Day 3',link:'https://boatrentalalbania.com/trip/boat-for-rent-himare/',linkText:'boatrentalalbania.com'},
+  {id:'snorkel',cat:'water',emoji:'🤿',name:'Snorkeling — Himare + Ksamil + Porto Palermo',desc:'Rocky coves with the best visibility on the coast. Gear hire ~€5 at Livadhi beach. Bring own mask for Porto Palermo + Aquarium Bay.',price:5,per:'pp',day:'Days 2–3',link:'',linkText:''},
+  {id:'blueeye',cat:'water',emoji:'💧',name:'Blue Eye spring',desc:'Electric-blue freshwater spring 25 min from Sarande. Erupts from the earth. One of the most surreal natural sights in the Balkans.',price:2,per:'pp',day:'Day 2',link:'',linkText:''},
+  {id:'cable',cat:'water',emoji:'🚡',name:'Dajti Mountain cable car — Tirana',desc:'Dajti Ekspres gondola to 1,613m above Tirana. Panoramic city view. Restaurant at top. ~20 min each way.',price:8,per:'pp return',day:'Day 6',link:'',linkText:''},
+  {id:'bunkart1',cat:'culture',emoji:'🏛️',name:'Bunk\'Art 1 — Tirana',desc:'5-storey Cold War nuclear bunker — full history of Albanian communism in an underground city. Most surreal museum on the trip.',price:5,per:'pp',day:'Day 6',link:'',linkText:''},
+  {id:'bunkart2',cat:'culture',emoji:'🏛️',name:'Bunk\'Art 2 — Tirana',desc:'Soviet nuclear bunker under the Interior Ministry — 5 floors underground, now a contemporary art gallery. 1.5 hrs.',price:4,per:'pp',day:'Day 6',link:'',linkText:''},
+  {id:'porto_fortress',cat:'culture',emoji:'🏰',name:'Porto Palermo fortress (Ali Pasha)',desc:'Triangular Ottoman fortress on a sea peninsula. Inside: cool dark corridors, arched passageways, garrison rooms. Snorkeling beach at base.',price:3,per:'pp (~300 Lek)',day:'Day 3',link:'',linkText:''},
+  {id:'berat_town',cat:'culture',emoji:'🏙️',name:'Berat UNESCO old town + castle',desc:'Mangalem + Gorica quarters. Berat Castle walk (free entry). The "thousand windows" — one of the best free afternoons of the trip.',price:0,per:'',day:'Days 4–5',link:'',linkText:''},
+  {id:'lekursi',cat:'culture',emoji:'🗺️',name:'Lekursi Castle — Sarande',desc:'Hilltop Ottoman castle 5 min from Sarande. Best panoramic view of the bay and Corfu. Free. 45 min.',price:0,per:'',day:'Day 2',link:'',linkText:''}
+];
+
+function renderActivities() {
+  var cats = { adventure:'actGrid-adventure', tours:'actGrid-tours', water:'actGrid-water', culture:'actGrid-culture' };
+  activities.forEach(function(a) {
+    if (rendered[a.id]) {
+      var el = document.getElementById('act-' + a.id);
+      if (el) {
+        el.classList.toggle('selected', !!selected[a.id]);
+        el.querySelector('.act-check').textContent = selected[a.id] ? '✓' : '';
+      }
+      return;
+    }
+    rendered[a.id] = true;
+    var grid = document.getElementById(cats[a.cat] || 'actGrid-adventure');
+    if (!grid) return;
+    var d = document.createElement('div');
+    d.className = 'act-item' + (selected[a.id] ? ' selected' : '');
+    d.id = 'act-' + a.id;
+    var priceStr = a.price === 0
+      ? '<span class="act-price free">Free</span>'
+      : '<span class="act-price">€' + a.price + (a.per ? ' <small style="font-size:10px;font-weight:400">' + a.per + '</small>' : '') + '</span>';
+    d.innerHTML = '<div class="act-check">' + (selected[a.id] ? '✓' : '') + '</div>'
+      + '<div class="act-emoji">' + a.emoji + '</div>'
+      + '<h4>' + a.name + '</h4>'
+      + '<p>' + a.desc + '</p>'
+      + '<div class="act-meta">' + priceStr + '<span class="act-day">' + a.day + '</span></div>'
+      + (a.link ? '<div><a href="' + a.link + '" class="act-link" target="_blank" onclick="event.stopPropagation()">→ ' + a.linkText + '</a></div>' : '');
+    d.onclick = function() { toggleAct(a.id); };
+    grid.appendChild(d);
+  });
+  updateTotal();
+}
+
+function toggleAct(id) {
+  selected[id] = !selected[id];
+  var el = document.getElementById('act-' + id);
+  el.classList.toggle('selected', !!selected[id]);
+  el.querySelector('.act-check').textContent = selected[id] ? '✓' : '';
+  state.acts[id] = !!selected[id];
+  updateTotal();
+  saveLocal();
+  syncToSupabase('act_' + id, String(!!selected[id]));
+}
+
+function updateTotal() {
+  var total = 0, count = 0;
+  activities.forEach(function(a) { if (selected[a.id]) { count++; if (a.price > 0) total += a.price; } });
+  document.getElementById('totalAmount').textContent = '€' + total;
+  document.getElementById('actCount').textContent = count + ' activit' + (count === 1 ? 'y' : 'ies') + ' selected' + (total > 0 ? ' · €' + total + ' pp unless noted' : '');
+}
+
+function clearAll() {
+  activities.forEach(function(a) { selected[a.id] = false; state.acts[a.id] = false; });
+  document.querySelectorAll('.act-item').forEach(function(el) {
+    el.classList.remove('selected');
+    el.querySelector('.act-check').textContent = '';
+  });
+  updateTotal();
+  saveLocal();
+  activities.forEach(function(a) { syncToSupabase('act_' + a.id, 'false'); });
+}
+
+/* ── Notes ──────────────────────────────────────────────── */
+var _noteTimers = {};
+function handleNote(person, value) {
+  state.notes[person] = value;
+  saveLocal();
+  clearTimeout(_noteTimers[person]);
+  _noteTimers[person] = setTimeout(function() { syncToSupabase('notes_' + person, value); }, 600);
+}
+
+function saveName(person, name) {
+  name = (name || '').trim() || (person === 'friend2' ? 'Friend 2' : 'Friend 3');
+  state.names[person] = name;
+  saveLocal();
+  syncToSupabase('name_' + person, name);
+}
+
+/* ── Budget tracker ─────────────────────────────────────── */
+var _budgetTimers = {};
+function handleBudgetInput(key, value) {
+  state.budget[key] = value;
+  saveLocal();
+  clearTimeout(_budgetTimers[key]);
+  _budgetTimers[key] = setTimeout(function() { syncToSupabase('budget_' + key, value); }, 600);
+  updateBudgetTotals();
+}
+
+function updateBudgetTotals() {
+  var cats = ['flights','accommodation','food','car','activities_total','other'];
+  var total = cats.reduce(function(sum, k) {
+    var el = document.getElementById('budget-input-' + k);
+    return sum + (el ? (parseFloat(el.value) || 0) : 0);
+  }, 0);
+  var el = document.getElementById('budget-actual-total');
+  if (el) el.textContent = '€' + total.toFixed(0);
+}
+
+/* ── Init ───────────────────────────────────────────────── */
+loadLocal();
+selected = Object.assign({}, state.acts);
+applyStateToUI();
+initSupabase();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(function(e) { console.warn('SW:', e); });
+}
+
+// Expose globals for inline onclick handlers
+window.show = show;
+window.toggleDay = toggleDay;
+window.toggleCheck = toggleCheck;
+window.clearAll = clearAll;
+window.renderActivities = renderActivities;
+window.toggleAct = toggleAct;
+window.updateTotal = updateTotal;
+window.handleNote = handleNote;
+window.saveName = saveName;
+window.handleBudgetInput = handleBudgetInput;
+
+}); // end DOMContentLoaded
+</script>
+</body>
+</html>
